@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<section class="py-5 bg-light" id="services-detailed">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold" style="color: #002D5B;">Our Professional Services</h2>
+            <p class="text-muted">Explore our wide range of services designed to streamline your tax and financial operations</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm service-hover-card p-4">
+                    <div class="icon-box mb-3">
+                        <i class="bi bi-heart-pulse-fill fs-1" style="color: #C5A059;"></i>
+                    </div>
+                    <h5 class="fw-bold" style="color: #002D5B;">Tax Health Checks</h5>
+                    <p class="small text-muted">Comprehensive reviews to identify risks and ensure full compliance before audits.</p>
+                     <a href="{% url 'book_consultation' %}"> Need consultation ...</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm service-hover-card p-4">
+                    <div class="icon-box mb-3">
+                        <i class="bi bi-qr-code-scan fs-1" style="color: #C5A059;"></i>
+                    </div>
+                    <h5 class="fw-bold" style="color: #002D5B;">VAT & eTIMS</h5>
+                    <p class="small text-muted">Seamless implementation of eTIMS and precise VAT filing to avoid KRA discrepancies.</p>
+                     <a href="{% url 'book_consultation' %}"> Need consultation ...</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm service-hover-card p-4">
+                    <div class="icon-box mb-3">
+                        <i class="bi bi-gavel fs-1" style="color: #C5A059;"></i>
+                    </div>
+                    <h5 class="fw-bold" style="color: #002D5B;">KRA Audits & Appeals</h5>
+                    <p class="small text-muted">Expert representation in audits, objections, and handling legacy ledger corrections.</p>
+                     <a href="{% url 'book_consultation' %}"> Need consultation ...</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm service-hover-card p-4">
+                    <div class="icon-box mb-3">
+                        <i class="bi bi-people-fill fs-1" style="color: #C5A059;"></i>
+                    </div>
+                    <h5 class="fw-bold" style="color: #002D5B;">Payroll & WHT</h5>
+                    <p class="small text-muted">Accurate PAYE filing and Withholding Tax management for your staff and suppliers.</p>
+                    <a href="{% url 'book_consultation' %}"> Need consultation ...</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm service-hover-card p-4">
+                    <div class="icon-box mb-3">
+                        <i class="bi bi-journal-check fs-1" style="color: #C5A059;"></i>
+                    </div>
+                    <h5 class="fw-bold" style="color: #002D5B;">Financial Reporting</h5>
+                    <p class="small text-muted">Precise bookkeeping and preparation of financial statements to track your growth.</p>
+                    <a href="{% url 'book_consultation' %}"> Need consultation ...</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm service-hover-card p-4">
+                    <div class="icon-box mb-3">
+                        <i class="bi bi-magic fs-1" style="color: #C5A059;"></i>
+                    </div>
+                    <h5 class="fw-bold" style="color: #002D5B;">iTax Ledger Correction</h5>
+                    <p class="small text-muted">Resolving VAT return errors and fixing migrated legacy ledger issues effectively.</p>
+                    <a href="{% url 'book_consultation' %}"> Need consultation ...</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

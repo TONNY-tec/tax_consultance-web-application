@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="py-5" style="background-color: #f8f9fa;">
+    <div class="container text-center py-5">
+        <h1 class="display-4 fw-bold" style="color: #002D5B;">Strategic Tax Consulting</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 700px;">
+            Navigating complexity with precision. We provide the clarity you need for financial growth and compliance.
+        </p>
+        <a href="#" class="btn btn-lg mt-3 px-4 fw-bold" style="background-color: #C5A059; color: white;">
+            Start Your Consultation
+        </a>
+    </div>
+</header>
+
+<section class="py-5 bg-white border-bottom">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="p-4 border-start border-4" style="border-color: #002D5B !important; background-color: #fcfcfc;">
+                    <h2 class="h4 fw-bold mb-3" style="color: #002D5B;">Our Commitment to You</h2>
+                    <p class="text-secondary mb-0" style="line-height: 1.8; font-size: 1.05rem;">
+                        Welcome to <strong>HS Consulting</strong>. By accessing our services including consultations, 
+                        tax filing, compliance support, and financial advisory; you agree to the terms outlined below. 
+                        These Terms and Conditions govern the relationship between HS Consulting ("we", "us", "our") 
+                        and the client ("you", "your") engaging our services.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container my-5" id="resources">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color: #002D5B;">Latest Resources</h2>
+        <hr class="flex-grow-1 ms-3 d-none d-md-block" style="opacity: 0.1;">
+    </div>
+    
+    <div class="row g-4">
+        {% for resource in resources %}
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 resource-card">
+                <div class="card-body">
+                    <span class="badge mb-2" style="background-color: #C5A059;">{{ resource.get_category_display }}</span>
+                    <h5 class="card-title fw-bold">{{ resource.title }}</h5>
+                    <p class="card-text text-muted">{{ resource.description|truncatewords:15 }}</p>
+                    <a href="{{ resource.file.url }}" class="btn btn-link p-0 text-decoration-none fw-bold" style="color: #002D5B;">
+                        View Document &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <p class="text-muted">Explore our consulting services to get started.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

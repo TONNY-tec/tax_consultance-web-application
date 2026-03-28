@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="py-5 border-bottom" style="background-color: #fcfcfc;">
+    <div class="container text-center py-4">
+        <h6 class="text-uppercase fw-bold" style="color: #C5A059; letter-spacing: 2px;">HS Knowledge Hub</h6>
+        <h1 class="display-4 fw-bold" style="color: #002D5B;">Expert Resources & Engagement</h1>
+        <p class="text-muted mx-auto" style="max-width: 700px;">Explore our detailed service guides and understand how we partner with you for financial excellence.</p>
+    </div>
+</section>
+
+<div class="container my-5">
+    <div class="row g-5">
+        
+        <div class="col-lg-8">
+            <h3 class="fw-bold mb-4" style="color: #002D5B;">Service Knowledge Base</h3>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="p-4 border rounded shadow-sm h-100 bg-white resource-card-hover">
+                        <i class="bi bi-shield-check fs-2" style="color: #C5A059;"></i>
+                        <h5 class="fw-bold mt-3">Compliance & Audit Support</h5>
+                        <p class="small text-muted">Guides on KRA Audits, Objections, Appeals, and resolving iTax Ledger errors.</p>
+                        <a href="#" class="btn btn-sm text-white" style="background-color: #002D5B;">Download PDF Guide</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-4 border rounded shadow-sm h-100 bg-white resource-card-hover">
+                        <i class="bi bi-cpu fs-2" style="color: #C5A059;"></i>
+                        <h5 class="fw-bold mt-3">eTIMS & VAT Systems</h5>
+                        <p class="small text-muted">Resources for eTIMS implementation and correction of auto-populated VAT returns.</p>
+                        <a href="#" class="btn btn-sm text-white" style="background-color: #002D5B;">View Toolkit</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-4 border rounded shadow-sm h-100 bg-white resource-card-hover">
+                        <i class="bi bi-briefcase fs-2" style="color: #C5A059;"></i>
+                        <h5 class="fw-bold mt-3">Strategic Advisory</h5>
+                        <p class="small text-muted">Corporate Tax planning, Digital Service Tax (DST) advisory, and VAT refund support.</p>
+                        <a href="#" class="btn btn-sm text-white" style="background-color: #002D5B;">Explore advisory</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 100px;">
+                <div class="card border-0 bg-light p-4 mb-4">
+                    <h5 class="fw-bold" style="color: #002D5B;"><i class="bi bi-diagram-3 me-2"></i>Engagement Process</h5>
+                    <hr>
+                    <div class="ms-2">
+                        <div class="mb-3">
+                            <span class="badge rounded-pill bg-dark">1</span>
+                            <span class="fw-bold ms-1">Free Consultation</span>
+                            <p class="small text-muted ms-4 mb-0">Initial assessment of your tax needs at no cost.</p>
+                        </div>
+                        <div class="mb-3">
+                            <span class="badge rounded-pill bg-dark">2</span>
+                            <span class="fw-bold ms-1">Proposal & Quote</span>
+                            <p class="small text-muted ms-4 mb-0">Written scope of work and transparent pricing.</p>
+                        </div>
+                        <div class="mb-0">
+                            <span class="badge rounded-pill bg-dark">3</span>
+                            <span class="fw-bold ms-1">Client Acceptance</span>
+                            <p class="small text-muted ms-4 mb-0">Signed agreement and project kickoff.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 p-4 shadow-sm" style="background-color: #002D5B; color: white;">
+                    <h5 class="fw-bold"><i class="bi bi-clipboard-check me-2"></i>Client Support Roles</h5>
+                    <p class="small opacity-75">To ensure success, we require:</p>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-2"><i class="bi bi-dot"></i> Timely documentation</li>
+                        <li class="mb-2"><i class="bi bi-dot"></i> Access to iTax/eTIMS</li>
+                        <li class="mb-0"><i class="bi bi-dot"></i> Compliance with tax laws</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

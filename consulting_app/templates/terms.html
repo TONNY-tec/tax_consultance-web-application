@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="py-5" style="background-color: #f4f7f9;">
+    <div class="container text-center py-4">
+        <h1 class="fw-bold" style="color: #002D5B;">Terms and Conditions</h1>
+        <p class="text-muted">Last Updated: March 2026</p>
+    </div>
+</section>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-3 d-none d-lg-block">
+            <div class="sticky-top" style="top: 100px;">
+                <h6 class="fw-bold text-uppercase small" style="color: #C5A059;">Sections</h6>
+                <nav class="nav flex-column border-start border-2">
+                    <a class="nav-link text-dark small" href="#introduction">1. Introduction</a>
+                    <a class="nav-link text-dark small" href="#services">2. Services</a>
+                    <a class="nav-link text-dark small" href="#engagement">3. Engagement Process</a>
+                    <a class="nav-link text-dark small" href="#responsibilities">4. Client Responsibilities</a>
+                    <a class="nav-link text-dark small" href="#payments">5. Payment Terms</a>
+                    <a class="nav-link text-dark small" href="#confidentiality">6. Confidentiality</a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm p-5" style="line-height: 1.8; color: #444;">
+                
+                <section id="introduction" class="mb-5">
+                    <h4 class="fw-bold" style="color: #002D5B;">1. Introduction</h4>
+                    <p>Welcome to <strong>HS Consulting</strong>. By accessing our services including consultations, tax filing, compliance support, and financial advisory; you agree to the terms outlined below. These Terms and Conditions govern the relationship between HS Consulting ("we", "us", "our") and the client ("you", "your") engaging our services.</p>
+                </section>
+
+                <section id="services" class="mb-5">
+                    <h4 class="fw-bold" style="color: #002D5B;">2. Services</h4>
+                    <p>We offer a comprehensive suite of tax and financial solutions tailored to your business needs, including but not limited to:</p>
+                    <ul class="row list-unstyled ms-1">
+                        <div class="col-md-6">
+                            <li><i class="bi bi-check2 text-success me-2"></i>Tax Health Checks</li>
+                            <li><i class="bi bi-check2 text-success me-2"></i>VAT & eTIMS Implementation</li>
+                            <li><i class="bi bi-check2 text-success me-2"></i>KRA Audits & Appeals</li>
+                        </div>
+                        <div class="col-md-6">
+                            <li><i class="bi bi-check2 text-success me-2"></i>Bookkeeping & Statements</li>
+                            <li><i class="bi bi-check2 text-success me-2"></i>iTax Ledger Corrections</li>
+                            <li><i class="bi bi-check2 text-success me-2"></i>Corporate Tax Planning</li>
+                        </div>
+                    </ul>
+                </section>
+
+                <section id="engagement" class="mb-5">
+                    <h4 class="fw-bold" style="color: #002D5B;">3. Engagement Process</h4>
+                    <ol>
+                        <li><strong>Free Initial Consultation:</strong> We assess your needs at no cost to determine the scope of work.</li>
+                        <li><strong>Service Proposal:</strong> You will receive a written quotation or scope of work outlining the timeline and fees.</li>
+                        <li><strong>Client Acceptance:</strong> Work begins only upon a signed agreement, email confirmation, or appointment booking.</li>
+                    </ol>
+                </section>
+
+                <section id="responsibilities" class="mb-5">
+                    <h4 class="fw-bold" style="color: #002D5B;">4. Client Responsibilities</h4>
+                    <p>To ensure efficient service delivery and compliance with Kenyan Law, you agree to:</p>
+                    <ul>
+                        <li>Provide accurate, timely information and documentation.</li>
+                        <li>Respond to communication within reasonable timelines.</li>
+                        <li>Grant necessary access to your systems (e.g., iTax, eTIMS, accounting platforms).</li>
+                        <li>Comply with tax laws and regulations as advised by our consultants.</li>
+                    </ul>
+                </section>
+
+                <section id="payments" class="mb-5">
+                    <h4 class="fw-bold" style="color: #002D5B;">5. Payment Terms</h4>
+                    <p>A deposit (usually <strong>50%</strong>) may be required before work begins. Final reports or filings will be submitted upon full settlement of the agreed invoice amount.</p>
+                </section>
+
+                <section id="confidentiality" class="mb-4">
+                    <h4 class="fw-bold" style="color: #002D5B;">6. Confidentiality</h4>
+                    <p>HS Consulting acknowledges that we will have access to sensitive financial data. We commit to maintaining the highest level of confidentiality and data security in accordance with the Data Protection Act of Kenya.</p>
+                </section>
+
+                <div class="p-4 rounded text-center mt-4" style="background-color: #f8f9fa; border: 1px dashed #002D5B;">
+                    <p class="mb-0 small">For any questions regarding these terms, please contact us at <strong>info@hsconsulting.co.ke</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

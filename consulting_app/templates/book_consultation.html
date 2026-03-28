@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <div class="p-5 text-white h-100 rounded-4 shadow-lg" style="background-color: #002D5B;">
+                    <h2 class="fw-bold mb-4">Let's solve your tax hurdles.</h2>
+                    <p class="opacity-75 mb-5">Our experts are ready to help you navigate KRA compliance and optimize your financial strategy.</p>
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="bi bi-geo-alt fs-3 me-3" style="color: #C5A059;"></i>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Our Office</h6>
+                            <p class="small mb-0 opacity-75">Westlands, Nairobi, Kenya</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="bi bi-telephone fs-3 me-3" style="color: #C5A059;"></i>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Call Us</h6>
+                            <p class="small mb-0 opacity-75">+254 7XX XXX XXX</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto pt-5 border-top border-secondary">
+                        <p class="small fst-italic">"Precision in every filing, integrity in every advice."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm p-4 p-md-5 rounded-4 bg-white">
+                    <h3 class="fw-bold mb-4" style="color: #002D5B;">Request a Consultation</h3>
+                    
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-success border-0 shadow-sm">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small fw-bold">Full Name *</label>
+                                {{ form.full_name }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small fw-bold">Email Address *</label>
+                                {{ form.email }}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small fw-bold">Phone Number *</label>
+                                {{ form.phone_number }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small fw-bold">Company Name</label>
+                                {{ form.company_name }}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Select Service Required *</label>
+                            {{ form.service }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Urgency Level</label>
+                            {{ form.urgency }}
+                            <div class="form-text text-danger small">Selecting 'Critical' will prioritize your callback.</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold">Your Message *</label>
+                            {{ form.message }}
+                        </div>
+
+                        <button type="submit" class="btn btn-lg w-100 fw-bold shadow-sm" style="background-color: #C5A059; color: white;">
+                            Submit Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

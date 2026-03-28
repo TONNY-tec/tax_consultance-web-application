@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-5" style="background: linear-gradient(rgba(0, 45, 91, 0.9), rgba(0, 45, 91, 0.9)), url('{% static 'images/office-bg.jpg' %}'); background-size: cover; background-position: center; color: white;">
+    <div class="container py-5 text-center">
+        <h1 class="display-3 fw-bold mb-3">Careers at HS Consulting</h1>
+        <p class="lead mx-auto mb-0" style="max-width: 800px; opacity: 0.9;">
+            Join a team that thrives on precision, integrity, and results. We deliver trusted solutions in tax compliance, financial reporting, and advisory services.
+        </p>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-4" style="color: #002D5B;">Why Join Us?</h2>
+                <p class="text-secondary mb-4" style="font-size: 1.1rem; line-height: 1.8;">
+                    We value **analytical thinkers**, **self-driven individuals**, and those committed to **professional excellence**. At HS Consulting, you don't just work; you solve complex financial puzzles that empower Kenyan businesses to grow.
+                </p>
+                <div class="d-flex align-items-center p-3 rounded" style="background-color: #f8f9fa; border-left: 5px solid #C5A059;">
+                    <i class="bi bi-info-circle-fill fs-3 me-3" style="color: #002D5B;"></i>
+                    <p class="mb-0 text-muted">Stay tuned for updates on future openings. Check back regularly or follow our professional updates.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-lg p-4" style="border-radius: 20px;">
+                    <h4 class="fw-bold mb-4" style="color: #002D5B;">Future Opportunities In:</h4>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex align-items-center py-3">
+                            <i class="bi bi-check-circle-fill me-3" style="color: #C5A059;"></i> Tax Advisory & Planning
+                        </li>
+                        <li class="list-group-item d-flex align-items-center py-3">
+                            <i class="bi bi-check-circle-fill me-3" style="color: #C5A059;"></i> eTIMS Implementation & Support
+                        </li>
+                        <li class="list-group-item d-flex align-items-center py-3">
+                            <i class="bi bi-check-circle-fill me-3" style="color: #C5A059;"></i> Financial Systems & Reporting
+                        </li>
+                        <li class="list-group-item d-flex align-items-center py-3">
+                            <i class="bi bi-check-circle-fill me-3" style="color: #C5A059;"></i> Regulatory Compliance & Risk Management
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 text-center" style="background-color: #f4f7f9;">
+    <div class="container">
+        <h4 class="fw-bold mb-4">Connect With Our Professional Network</h4>
+        <a href="#" class="btn btn-outline-primary px-5 py-2 fw-bold" style="border-color: #002D5B; color: #002D5B;">
+            <i class="bi bi-linkedin me-2"></i> Follow us on LinkedIn
+        </a>
+    </div>
+</section>
+{% endblock %}
