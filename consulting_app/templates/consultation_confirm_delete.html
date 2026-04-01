@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5 text-center">
+            <div class="p-5 bg-white shadow-sm rounded-4 border">
+                <i class="bi bi-exclamation-triangle display-1 text-danger mb-4"></i>
+                <h3 class="fw-bold" style="color: #002D5B;">Confirm Deletion</h3>
+                <p class="text-muted">Are you sure you want to delete the consultation record for <strong>{{ consultation.full_name }}</strong>? This action cannot be undone.</p>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger btn-lg">Yes, Delete Permanently</button>
+                        <a href="{% url 'admin_dashboard' %}" class="btn btn-light">No, Keep Record</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

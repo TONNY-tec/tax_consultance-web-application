@@ -12,6 +12,12 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 import os
 from pathlib import Path
 
+import environ
+env = environ.Env()
+environ.Env.read_env()
+
+
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -25,7 +31,13 @@ SECRET_KEY = 'django-insecure-wtl(@*3t_rmku18+r121wu8!!^nrqr@=3iesvzr)9^o^)s12fo
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://8000-cs-887488950989-default.cs-europe-west1-onse.cloudshell.dev',
+    'https://8000-cs-887488950989-default.cs-europe-west1-xedi.cloudshell.dev',
+]
+
 
 
 # Application definition
@@ -117,3 +129,31 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+# settings.py
+
+# # During development, use the Console Backend
+# EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# DEFAULT_FROM_EMAIL = 'support@hsconsulting.co.ke'
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+
+# 2. SMTP Server Details (Gmail Example)
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True  # Security layer
+
+# 3. Credentials (DO NOT hardcode your real password - see step 2 below)
+EMAIL_HOST_USER = 'tonnysafari3@gmail.com' 
+EMAIL_HOST_PASSWORD = ' ' # Not your login password!
+
+# 4. Default Sender
+DEFAULT_FROM_EMAIL = 'HS Consulting <tonnysafari3@gmail.com>'
+
+#sms
+# settings.py
+AFRICASTALKING_USERNAME = "hstax"
+AFRICASTALKING_API_KEY = ""

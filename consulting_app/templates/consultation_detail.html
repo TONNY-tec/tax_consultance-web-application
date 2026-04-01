@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="p-4 bg-dark text-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Consultation Details</h4>
+                    <span class="badge {% if consultation.urgency == 'CRITICAL' %}bg-danger{% else %}bg-warning text-dark{% endif %} px-3 py-2">
+                        {{ consultation.urgency }} Priority
+                    </span>
+                </div>
+                <div class="card-body p-5 bg-white">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="small text-uppercase text-muted fw-bold">Client Name</label>
+                            <p class="fs-5 fw-bold" style="color: #002D5B;">{{ consultation.full_name }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="small text-uppercase text-muted fw-bold">Service Requested</label>
+                            <p class="fs-5">{{ consultation.service }}</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="small text-uppercase text-muted fw-bold">Message / Inquiry</label>
+                        <div class="p-3 bg-light rounded-3 border">
+                            {{ consultation.message|linebreaks }}
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center border-top pt-4">
+                        <a href="{% url 'admin_dashboard' %}" class="btn btn-light">
+                            <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+                        </a>
+                        <a href="{% url 'delete_consultation' consultation.pk %}" class="btn btn-outline-danger">
+                            <i class="bi bi-trash me-2"></i>Remove Record
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

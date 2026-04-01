@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-4" style="background-color: #f8f9fa; min-height: 90vh;">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold" style="color: #002D5B;">Management Dashboard</h2>
+                <p class="text-muted">Welcome back, **{{ user.username|capfirst }}** | HS Consulting Admin</p>
+            </div>
+            <div>
+                <a href="{% url 'admin:index' %}" class="btn btn-outline-dark fw-bold shadow-sm">
+                    <i class="bi bi-gear-fill me-2"></i>Django Backend
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5 text-center">
+            <div class="col-md-4">
+                <div class="p-4 bg-white shadow-sm rounded-4 border-start border-5" style="border-color: #002D5B !important;">
+                    <h6 class="text-uppercase text-muted small fw-bold">Total Bookings</h6>
+                    <h2 class="display-6 fw-bold" style="color: #002D5B;">{{ total_bookings }}</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 bg-white shadow-sm rounded-4 border-start border-5" style="border-color: #C5A059 !important;">
+                    <h6 class="text-uppercase text-muted small fw-bold">Active Careers</h6>
+                    <h2 class="display-6 fw-bold" style="color: #C5A059;">{{ active_careers }}</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 bg-white shadow-sm rounded-4 border-start border-5" style="border-color: #002D5B !important;">
+                    <h6 class="text-uppercase text-muted small fw-bold">Hub Resources</h6>
+                    <h2 class="display-6 fw-bold" style="color: #002D5B;">{{ total_resources }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold" style="color: #002D5B;"><i class="bi bi-calendar-check me-2"></i>Recent Consultations</h5>
+                        <a href="#" class="btn btn-sm btn-light border">View Full List</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Status</th> <th>Client Name</th>
+            <th>Service Requested</th>
+            <th>Urgency</th>
+            <th class="text-center">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in recent_bookings %}
+        <tr {% if book.is_handled %}style="opacity: 0.6; background-color: #f8f9fa;"{% endif %}>
+            <td>
+                {% if book.is_handled %}
+                    <span class="badge bg-success rounded-pill px-3">
+                        <i class="bi bi-check-circle-fill me-1"></i> Handled
+                    </span>
+                {% else %}
+                    <span class="badge bg-info text-dark rounded-pill px-3">
+                        <i class="bi bi-envelope-fill me-1"></i> New
+                    </span>
+                {% endif %}
+            </td>
+            <td class="fw-bold">{{ book.full_name }}</td>
+            <td><span class="text-muted">{{ book.service }}</span></td>
+            <td>
+                <span class="badge {% if book.urgency == 'CRITICAL' %}bg-danger{% else %}bg-warning text-dark{% endif %} px-3">
+                    {{ book.urgency }}
+                </span>
+            </td>
+            <td class="text-center">
+                <a href="{% url 'toggle_consultation' book.id %}" 
+                   class="btn btn-sm {% if book.is_handled %}btn-success{% else %}btn-outline-success{% endif %} rounded-pill px-3" 
+                   title="Toggle Handled Status">
+                    <i class="bi bi-check-lg"></i>
+                </a>
+
+                <a href="{% url 'consultation_detail' book.id %}" class="btn btn-sm btn-outline-primary rounded-pill px-3 ms-1">
+                    <i class="bi bi-eye-fill"></i> Review
+                </a>
+
+                <a href="{% url 'delete_consultation' book.id %}" class="btn btn-sm btn-outline-danger rounded-pill ms-1">
+                    <i class="bi bi-trash"></i>
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center py-4 text-muted">No recent bookings found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4" style="background-color: #002D5B; color: white;">
+                    <h5 class="fw-bold mb-4 border-bottom pb-2">Content Management</h5>
+                    <div class="d-grid gap-3">
+                        <a href="{% url 'add_career' %}" class="btn btn-light fw-bold py-2 text-start transition-hover">
+                            <i class="bi bi-plus-circle-fill me-2" style="color: #C5A059;"></i> Post New Career
+                        </a>
+                        <a href="{% url 'add_resource' %}" class="btn btn-light fw-bold py-2 text-start transition-hover">
+                            <i class="bi bi-file-earmark-arrow-up-fill me-2" style="color: #C5A059;"></i> Upload Resource
+                        </a>
+                        
+                        <hr class="my-2 opacity-25">
+                        
+                        <a href="#" class="btn btn-outline-light fw-bold py-2 text-start">
+                            <i class="bi bi-pencil-square me-2"></i> Edit Careers
+                        </a>
+                        <a href="#" class="btn btn-outline-light fw-bold py-2 text-start">
+                            <i class="bi bi-folder-fill me-2"></i> Manage Knowledge Hub
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                    <h6 class="fw-bold" style="color: #002D5B;">Admin Tip</h6>
+                    <p class="small text-muted mb-0">To remove a job from the front end without deleting it, go to "Edit Careers" and uncheck the **Is Active** box.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .transition-hover:hover {
+        background-color: #C5A059 !important;
+        color: white !important;
+        border-color: #C5A059 !important;
+    }
+    .transition-hover i:hover {
+        color: white !important;
+    }
+</style>
+{% endblock %}

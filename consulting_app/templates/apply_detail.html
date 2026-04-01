@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <a href="{% url 'careers' %}" class="btn btn-sm btn-outline-secondary mb-4">
+                    <i class="bi bi-arrow-left"></i> Back to Openings
+                </a>
+
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                    <div class="p-4 p-md-5 text-white" style="background-color: #002D5B;">
+                        <span class="badge mb-2" style="background-color: #C5A059;">{{ job.department }}</span>
+                        <h1 class="fw-bold">{{ job.title }}</h1>
+                        <p class="mb-0 opacity-75"><i class="bi bi-geo-alt me-2"></i>{{ job.location }} | Posted {{ job.posted_on|date:"M d, Y" }}</p>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5 bg-white">
+                        <h5 class="fw-bold mb-3" style="color: #002D5B;">Job Description</h5>
+                        <p class="text-secondary mb-5" style="line-height: 1.8;">
+                            {{ job.description|linebreaks }}
+                        </p>
+
+                        <div class="p-4 rounded-4" style="background-color: #f8f4eb; border: 1px solid #C5A059;">
+                            <h5 class="fw-bold" style="color: #002D5B;"><i class="bi bi-envelope-paper me-2"></i>How to Apply</h5>
+                            <p class="text-muted small mb-4">
+                                At HS Consulting, we value excellence. To apply for this position, please follow the instructions below carefully:
+                            </p>
+                            
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-3 d-flex align-items-start">
+                                    <i class="bi bi-check2-circle text-success me-3 mt-1"></i>
+                                    <span>Prepare your <strong>Updated CV</strong> and a tailored <strong>Cover Letter</strong>.</span>
+                                </li>
+                                <li class="mb-3 d-flex align-items-start">
+                                    <i class="bi bi-check2-circle text-success me-3 mt-1"></i>
+                                    <span>Attach relevant <strong>Academic Certificates</strong> and <strong>Testimonials</strong>.</span>
+                                </li>
+                                <li class="mb-0 d-flex align-items-start">
+                                    <i class="bi bi-check2-circle text-success me-3 mt-1"></i>
+                                    <span>Send all documents to <strong><a href="mailto:{{ hr_email }}" class="text-decoration-none" style="color: #002D5B;">{{ hr_email }}</a></strong></span>
+                                </li>
+                            </ul>
+
+                            <div class="bg-white p-3 rounded border text-center">
+                                <p class="mb-1 small fw-bold text-uppercase text-muted">Use Subject Line:</p>
+                                <h6 class="mb-0 fw-bold" style="color: #C5A059;">Application for {{ job.title }} - [Your Full Name]</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

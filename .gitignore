@@ -1,0 +1,42 @@
+# --- Django Basics ---
+*.log
+*.pot
+*.pyc
+__pycache__/
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# --- Environment Variables (CRITICAL for HS Consulting) ---
+# This hides your Africa's Talking API Keys and Email Passwords
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak
+venv.bak
+
+# --- Python Tools ---
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- IDE Specific (VS Code / PyCharm) ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- OS Specific ---
+.DS_Store
+Thumbs.db
+
+# --- SMS/API Temporary Files ---
+# If you ever log SMS responses to a local file
+sms_logs/

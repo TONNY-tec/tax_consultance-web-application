@@ -48,6 +48,49 @@
     </div>
 </section>
 
+<section class="py-5" style="background-color: #fcfcfc;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold" style="color: #002D5B;">Current Openings</h2>
+            <div class="mx-auto" style="width: 60px; height: 4px; background-color: #C5A059;"></div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                {% if careers %}
+                    {% for job in careers %}
+                    <div class="card border-0 shadow-sm mb-4 rounded-4 overflow-hidden bg-white">
+                        <div class="row g-0">
+                            <div class="col-md-9 p-4">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="badge px-3 py-2 rounded-pill me-2" style="background-color: #f8f4eb; color: #C5A059; border: 1px solid #C5A059;">
+                                        {{ job.department }}
+                                    </span>
+                                    <span class="text-muted small"><i class="bi bi-clock me-1"></i> Posted {{ job.posted_on|date:"M d, Y" }}</span>
+                                </div>
+                                <h4 class="fw-bold" style="color: #002D5B;">{{ job.title }}</h4>
+                                <p class="text-muted mb-0"><i class="bi bi-geo-alt me-1"></i> {{ job.location }}</p>
+                                <hr class="my-3 opacity-25">
+                                <p class="text-secondary mb-0">{{ job.description|truncatewords:40 }}</p>
+                            </div>
+                            <div class="col-md-3 d-flex align-items-center justify-content-center p-4" style="background-color: #fafafa;">
+                                <a href="{% url 'apply_career' job.id %}" class="btn fw-bold px-4 py-2" style="background-color: #002D5B; color: white;">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="text-center py-5 rounded-4 border-dashed" style="border: 2px dashed #dee2e6;">
+                        <i class="bi bi-mailbox2 text-muted display-4"></i>
+                        <h5 class="mt-3 fw-bold text-muted">No active roles right now</h5>
+                        <p class="text-secondary px-4">We're always looking for talent. Please use the LinkedIn button below to stay updated.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
 <section class="py-5 text-center" style="background-color: #f4f7f9;">
     <div class="container">
         <h4 class="fw-bold mb-4">Connect With Our Professional Network</h4>
